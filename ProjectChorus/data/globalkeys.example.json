@@ -1,0 +1,55 @@
+{
+  // Правила для определения глобальных ключей
+  // Глобальные ключи - это тексты, которые считаются одинаковыми во всех уровнях игры
+  "Rules": [
+    {
+      "Name": "Default - UnknownPatch",
+      "Type": "PatchName",
+      "Pattern": "UnknownPatch",
+      "IsEnabled": true,
+      "Description": "Все тексты из UnknownPatch считаются глобальными"
+    },
+    {
+      "Name": "Default - HintBox",
+      "Type": "PatchName",
+      "Pattern": "HintBox.Constructor",
+      "IsEnabled": true,
+      "Description": "Все тексты из HintBox считаются глобальными"
+    },
+    {
+      "Name": "Default - Specific Text",
+      "Type": "ExactText",
+      "Pattern": "[Эти вещи не сочетаются.]",
+      "IsEnabled": true,
+      "Description": "Конкретный текст, который всегда глобальный"
+    },
+    {
+      "Name": "Custom - Short Messages",
+      "Type": "TextLength",
+      "Pattern": "10",
+      "IsEnabled": false,
+      "Description": "Сообщения короче 10 символов считаются глобальными"
+    },
+    {
+      "Name": "Custom - Error Messages",
+      "Type": "ContainsText",
+      "Pattern": "ошибка",
+      "IsEnabled": false,
+      "Description": "Сообщения содержащие 'ошибка' считаются глобальными"
+    },
+    {
+      "Name": "Custom - System Messages",
+      "Type": "RegexPattern",
+      "Pattern": "^\\[.*\\]$",
+      "IsEnabled": false,
+      "Description": "Все сообщения в квадратных скобках считаются глобальными"
+    }
+  ]
+  
+  // Типы правил:
+  // - ExactText: Точное совпадение текста
+  // - ContainsText: Текст содержит указанную подстроку
+  // - PatchName: Имя патча (все тексты из этого патча глобальные)
+  // - RegexPattern: Регулярное выражение
+  // - TextLength: Длина текста (тексты короче указанной длины глобальные)
+}

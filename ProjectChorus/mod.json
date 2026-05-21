@@ -1,0 +1,9 @@
+{
+    "name": "Project Chorus",
+    "id": "net.lenarikil.projectchorus",
+    "assembly_name": "ProjectChorus",
+    "description": "A mod for OneShot WME that adds a ability to add voiceover for all text.",
+    "author": "lenarikil",
+    "version": "0.2.0",
+    "url": "https://github.com/ref-err/WorldMachineLoader"
+}

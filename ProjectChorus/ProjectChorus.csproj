@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <RootNamespace>ProjectChorus</RootNamespace>
+    <AssemblyName>ProjectChorus</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Title>ProjectChorus</Title>
+    <Description>Project Chorus Mod for OneShot WME</Description>
+    <Version>0.2.0</Version>
+    <Guid>36d7b4f1-0e1a-4cc9-bfad-a428fa870f74</Guid>
+    <Optimize>true</Optimize>
+    <DebugType>full</DebugType>
+    <NoWarn>MSB3277</NoWarn>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\..\..\..\..\OneShot World Machine Edition\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>..\..\..\..\..\..\OneShot World Machine Edition\MonoGame.Framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="OneShotMG">
+      <HintPath>..\..\..\..\..\..\OneShot World Machine Edition\OneShotMG.exe</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="WML.API">
+      <HintPath>..\..\..\..\..\..\OneShot World Machine Edition\WML.API.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\..\..\..\..\..\OneShot World Machine Edition\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)'=='Release'">
+    <PropertyGroup>
+      <ModDir>$(OutputPath)mods\ProjectChorus\</ModDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(ModDir)" />
+
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="mod.json" DestinationFolder="$(ModDir)" />
+
+    <Delete Files="$(OutputPath)$(AssemblyName).pdb" />
+    <Delete Files="$(OutputPath)$(AssemblyName).dll.config" />
+    <Delete Files="$(OutputPath)Newtonsoft.Json.xml" />
+  </Target>
+</Project>

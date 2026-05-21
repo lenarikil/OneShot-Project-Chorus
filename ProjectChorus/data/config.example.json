@@ -1,0 +1,27 @@
+{
+  // Основные настройки Text Logger Mod
+  "JsonBankPath": "data/textbank.json",
+  "VoiceLinesPath": "data/VoiceLines",
+  
+  // Настройки аудио
+  "AudioSettings": {
+    "DefaultVolume": 1.0,           // Громкость по умолчанию (0.0 - 1.0)
+    "DefaultPitch": 0.0,           // Высота тона по умолчанию
+    "AutoPlay": true,               // Автоматическое воспроизведение аудио
+    "StopPreviousAudio": true       // Останавливать предыдущее аудио при запуске нового
+  },
+  
+  // Настройки логирования
+  "LoggingSettings": {
+    "EnableDebugLogs": false,       // Отладочные логи (только для разработчиков)
+    "EnableVoiceLogs": true,        // Логи воспроизведения аудио
+    "EnableBankLogs": true,         // Логи операций с JSON банком
+    "EnableMapLogs": true           // Логи смены уровней игры
+  },
+  
+  // Настройки глобальных ключей
+  "GlobalKeysConfiguration": {
+    "EnableCustomRules": true,      // Включить пользовательские правила
+    "EnableDefaultRules": true      // Включить правила по умолчанию
+  }
+}
